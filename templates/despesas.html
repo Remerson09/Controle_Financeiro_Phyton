@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow">
+  <div class="card-header bg-danger text-white">
+    <h4 class="mb-0">💸 Minhas Despesas</h4>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('expense.nova_despesa') }}" method="POST" class="row g-3 mb-4">
+      <div class="col-md-4">
+        <input type="text" name="descricao" class="form-control" placeholder="Descrição da Despesa" required>
+      </div>
+      <div class="col-md-3">
+        <input type="number" step="0.01" name="valor" class="form-control" placeholder="Valor (R$)" required>
+      </div>
+      <div class="col-md-4">
+        <select name="id_categoria" class="form-select" required>
+          <option value="">Selecione a Categoria</option>
+          {% for c in categorias %}
+          <option value="{{ c._id }}">{{ c.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-1">
+        <button type="submit" class="btn btn-danger w-100">Adicionar</button>
+      </div>
+    </form>
+
+    {% if despesas %}
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Categoria</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for d in despesas %}
+        <tr>
+          <td>{{ d.descricao }}</td>
+          <td><strong>R$ {{ "%.2f"|format(d.valor) }}</strong></td>
+          <td><span class="badge bg-secondary">{{ d.categoria_nome }}</span></td>
+          <td>
+            {% if d.data %}
+              {{ d.data.strftime('%d/%m/%Y') if d.data.strftime else d.data }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('expense.editar_despesa', id=d._id) }}" class="btn btn-sm btn-warning">Editar</a>
+            <a href="{{ url_for('expense.deletar_despesa', id=d._id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja deletar?')">Deletar</a>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+      <strong>📭 Nenhuma despesa registrada!</strong> Comece adicionando uma despesa acima.
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-header {
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+  }
+  
+  .btn-danger {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    border: none;
+  }
+  
+  .btn-danger:hover {
+    background: linear-gradient(135deg, #d12a3a 0%, #d94a33 100%);
+  }
+</style>
+{% endblock %}

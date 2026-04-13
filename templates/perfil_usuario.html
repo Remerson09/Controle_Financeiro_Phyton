@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">👤 Meu Perfil</h4>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label"><strong>Nome:</strong></label>
+            <p class="form-control-plaintext">{{ usuario.nome }}</p>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label"><strong>Email:</strong></label>
+            <p class="form-control-plaintext">{{ usuario.email }}</p>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label"><strong>ID do Usuário:</strong></label>
+            <p class="form-control-plaintext text-muted">{{ usuario._id }}</p>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('user.editar_perfil') }}" class="btn btn-primary">✏️ Editar Perfil</a>
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Voltar ao Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-header {
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+  }
+</style>
+{% endblock %}

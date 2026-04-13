@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Sistema Financeiro Flask + MongoDB</h1>
+        <p class="col-md-8 fs-4">Bem-vindo ao sistema de gestão financeira. </p>
+        <hr class="my-4">
+        <div class="d-flex gap-3">
+            <a href="/usuarios" class="btn btn-primary btn-lg">Gerenciar Usuários</a>
+            <a href="/categorias" class="btn btn-info btn-lg text-white">Gerenciar Categorias</a>
+            <a href="/receitas" class="btn btn-success btn-lg">Lançar Receitas</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

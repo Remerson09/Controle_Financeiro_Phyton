@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width: 500px;">
+  <div class="card-header bg-success text-white">
+    <h4 class="mb-0">Cadastrar Nova Categoria</h4>
+  </div>
+  <div class="card-body">
+    <form action="/categorias/novo" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Nome da Categoria</label>
+        <input type="text" name="nome" class="form-control" placeholder="Ex: Salário, Alimentação, Lazer" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tipo de Categoria</label>
+        <select name="tipo" class="form-select" required>
+          <option value="">Selecione...</option>
+          <option value="receita">Receita</option>
+          <option value="despesa">Despesa</option>
+        </select>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Salvar Categoria</button>
+        <a href="/categorias" class="btn btn-outline-secondary">Voltar para Lista</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width: 600px;">
+  <div class="card-header bg-danger text-white">
+    <h4 class="mb-0">✏️ Editar Despesa</h4>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('expense.editar_despesa', id=despesa._id) }}" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <input type="text" name="descricao" class="form-control" value="{{ despesa.descricao }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Valor (R$)</label>
+        <input type="number" step="0.01" name="valor" class="form-control" value="{{ despesa.valor }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <select name="id_categoria" class="form-select" required>
+          {% for c in categorias %}
+          <option value="{{ c._id }}" {{ 'selected' if c._id == despesa.id_categoria }}>{{ c.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="d-flex justify-content-between">
+        <a href="{{ url_for('expense.listar_despesas') }}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-header {
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+  }
+</style>
+{% endblock %}

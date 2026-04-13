@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow mx-auto" style="max-width: 500px;">
+  <div class="card-header bg-warning text-dark">
+    <h4 class="mb-0">Editar Categoria</h4>
+  </div>
+  <div class="card-body">
+    <form action="/categorias/editar/{{ categoria._id }}" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Nome da Categoria</label>
+        <input type="text" name="nome" class="form-control" value="{{ categoria.nome }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select name="tipo" class="form-select" required>
+          <option value="receita" {{ 'selected' if categoria.tipo == 'receita' }}>Receita</option>
+          <option value="despesa" {{ 'selected' if categoria.tipo == 'despesa' }}>Despesa</option>
+        </select>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        <a href="/categorias" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
