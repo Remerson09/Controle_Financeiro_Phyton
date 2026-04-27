@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>📊 Dashboard Financeiro</h1>
+        <p class="text-muted">Bem-vindo, {{ user_name }}! Aqui está seu resumo financeiro.</p>
+    </div>
+</div>
+
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">💵 Total de Receitas</h5>
+                <h2>R$ {{ "%.2f"|format(total_receitas) }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5 class="card-title">💸 Total de Despesas</h5>
+                <h2>R$ {{ "%.2f"|format(total_despesas) }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card {% if saldo >= 0 %}bg-info{% else %}bg-warning{% endif %} text-white">
+            <div class="card-body">
+                <h5 class="card-title">💰 Saldo Total</h5>
+                <h2>R$ {{ "%.2f"|format(saldo) }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">📅 Despesas Este Mês</h5>
+                <h2>R$ {{ "%.2f"|format(total_despesas_mes) }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gastos por Categoria -->
+{% if gastos_categoria %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">📈 Top 5 Categorias de Gastos</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for categoria, valor in gastos_categoria %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ categoria }}</span>
+                            <span class="badge bg-danger rounded-pill">R$ {{ "%.2f"|format(valor) }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ações Rápidas -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">⚡ Ações Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('expense.listar_despesas') }}" class="btn btn-outline-danger">
+                        ➕ Adicionar Despesa
+                    </a>
+                    <a href="{{ url_for('income.listar_receitas') }}" class="btn btn-outline-success">
+                        ➕ Adicionar Receita
+                    </a>
+                    <a href="{{ url_for('category.listar_categorias') }}" class="btn btn-outline-primary">
+                        🏷️ Gerenciar Categorias
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Despesas Recentes -->
+{% if despesas_recentes %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">📉 Últimas Despesas</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for despesa in despesas_recentes %}
+                                <tr>
+                                    <td>{{ despesa.descricao }}</td>
+                                    <td><span class="badge bg-secondary">{{ despesa.categoria_nome }}</span></td>
+                                    <td>R$ {{ "%.2f"|format(despesa.valor) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Receitas Recentes -->
+    {% if receitas_recentes %}
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">📈 Últimas Receitas</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for receita in receitas_recentes %}
+                                <tr>
+                                    <td>{{ receita.descricao }}</td>
+                                    <td><span class="badge bg-secondary">{{ receita.categoria_nome }}</span></td>
+                                    <td>R$ {{ "%.2f"|format(receita.valor) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+    
+    .card-header {
+        border-radius: 10px 10px 0 0;
+        font-weight: bold;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    h1 {
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .bg-success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    }
+    
+    .bg-danger {
+        background: linear-gradient(135deg, #cd1027 0%, #f45c43 100%) !important;
+    }
+    
+    .bg-info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    }
+    
+    .bg-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+    
+    .bg-warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+    }
+</style>
+{% endblock %}
